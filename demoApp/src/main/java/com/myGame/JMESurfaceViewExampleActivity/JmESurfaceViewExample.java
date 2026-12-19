@@ -37,6 +37,7 @@ import androidx.work.WorkManager;
 
 public class JmESurfaceViewExample extends AppCompatActivity {
 
+    private static final boolean ENABLE_UIPAGER_TEST = false;
     private JmeSurfaceView jmESurfaceView;
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -76,14 +77,21 @@ public class JmESurfaceViewExample extends AppCompatActivity {
                 (findViewById(R.id.speedometer)).setVisibility(View.VISIBLE);
                 (findViewById(R.id.gamePadbtns)).setVisibility(View.VISIBLE);
                 findViewById(R.id.steeringWheel).setVisibility(View.VISIBLE);
-                menu.animate().scaleY(0).scaleX(0).setDuration(1500).withEndAction(()->uiStateManager.detachUiState(menu));
+                menu.animate().scaleY(0).scaleX(0).setDuration(1500).withEndAction(() -> {
+                    uiStateManager.detachUiState(menu);
+                    uiStateManager.detachUiManager();
+                });
             });
-            //test UiPager
-            UiTestCase uiTestCase = new UiTestCase(uiStateManager);
-            try {
-                uiTestCase.testPagerUiStates();
-            } catch (Exception e) {
-                e.printStackTrace();
+            menu.findViewById(R.id.closeApp).setOnClickListener(v -> finish());
+            // The UiPager is a full-screen overlay test that would cover the menu and swallow touches.
+            // Keep it behind a flag so the demo menu and game controls stay clickable.
+            if (ENABLE_UIPAGER_TEST) {
+                UiTestCase uiTestCase = new UiTestCase(uiStateManager);
+                try {
+                    uiTestCase.testPagerUiStates();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
 
         });

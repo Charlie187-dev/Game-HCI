@@ -153,7 +153,8 @@ public class JmeSurfaceView extends RelativeLayout implements SystemListener, Di
         @Override
         public void run() {
             /*jme Renderer joins the UIThread at that point*/
-            JmeSurfaceView.this.addView(glSurfaceView);
+            /* add at the bottom of the stack so splash screens and UI overlays added earlier stay on top */
+            JmeSurfaceView.this.addView(glSurfaceView, 0);
             //register this Ui Component as an observer to the context of jmeSurfaceView only if this context is a LifeCycleOwner
             if(getContext() instanceof LifecycleOwner) {
                 ((LifecycleOwner) getContext()).getLifecycle().addObserver(JmeSurfaceView.this);
