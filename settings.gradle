@@ -1,3 +1,21 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // Minie and other jMonkeyEngine add-ons are published through JitPack.
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+rootProject.name = "SuperiorExtendedEngine"
 include ':SuperiorPlugin'
 include ':demoApp'
-rootProject.name = "SuperiorExtendedEngine"

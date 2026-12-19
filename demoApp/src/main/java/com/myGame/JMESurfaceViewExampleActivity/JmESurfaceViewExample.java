@@ -64,7 +64,7 @@ public class JmESurfaceViewExample extends AppCompatActivity {
             ((GullWing)findViewById(R.id.steeringWheel)).getHorn().setOnClickListener(v -> {
                 ControlButtonsView.GamePadSoundEffects gamePadSoundEffects=new ControlButtonsView.GamePadSoundEffects(JmESurfaceViewExample.this);
                 gamePadSoundEffects.initializeSoundEffects();
-                gamePadSoundEffects.playEffect(R.raw.horn);
+                gamePadSoundEffects.playEffect(com.scrappers.GamePad.R.raw.horn);
             });
             //test UiStates stacks
             UiStateManager uiStateManager = new UiStateManager(jmESurfaceView);
@@ -129,12 +129,12 @@ public class JmESurfaceViewExample extends AppCompatActivity {
     @Override
     public void onBackPressed() {
        final OptionPane optionPane=new OptionPane(JmESurfaceViewExample.this);
-        optionPane.showCustomDialog(R.layout.dialog_exception, Gravity.CENTER);
-        optionPane.getAlertDialog().getWindow().setBackgroundDrawable(ContextCompat.getDrawable(getApplicationContext(),R.drawable.dialog_exception_background));
+        optionPane.showCustomDialog(com.scrappers.GamePad.R.layout.dialog_exception, Gravity.CENTER);
+        optionPane.getAlertDialog().getWindow().setBackgroundDrawable(ContextCompat.getDrawable(getApplicationContext(),com.scrappers.GamePad.R.drawable.dialog_exception_background));
         EditText errorContainer=optionPane.getInflater().findViewById(R.id.errorText);
         errorContainer.setText("Are You sure ?");
         ((Button)optionPane.getInflater().findViewById(R.id.closeApp)).setText("yes");
-        ((Button)optionPane.getInflater().findViewById(R.id.ignoreError)).setText("no");
+        ((Button)optionPane.getInflater().findViewById(com.scrappers.GamePad.R.id.ignoreError)).setText("no");
         optionPane.getInflater().findViewById(R.id.closeApp).setOnClickListener(
                 view -> {
                     optionPane.getAlertDialog().dismiss();
@@ -144,7 +144,7 @@ public class JmESurfaceViewExample extends AppCompatActivity {
         });
 
 
-        optionPane.getInflater().findViewById(R.id.ignoreError).setOnClickListener(view -> optionPane.getAlertDialog().dismiss());
+        optionPane.getInflater().findViewById(com.scrappers.GamePad.R.id.ignoreError).setOnClickListener(view -> optionPane.getAlertDialog().dismiss());
 
     }
     public class test1 {

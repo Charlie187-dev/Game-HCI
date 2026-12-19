@@ -94,7 +94,7 @@ public class JmeGame extends SimpleApplication {
 
         final Speedometer speedometer = appCompatActivity.findViewById(R.id.speedometer);
         speedometer.initialize();
-        speedometer.getSpeedometerDrawable().setStroke(3, ContextCompat.getColor(appCompatActivity,R.color.gold));
+        speedometer.getSpeedometerDrawable().setStroke(3, ContextCompat.getColor(appCompatActivity,com.scrappers.GamePad.R.color.gold));
         gameStick.createSpeedometerLink(speedometer,JmeGame.this,vehicle,1f);
 
         final ControlButtonsView controlButtonsView = appCompatActivity.findViewById(R.id.gamePadbtns);

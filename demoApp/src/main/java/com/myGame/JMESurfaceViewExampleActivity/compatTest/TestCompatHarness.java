@@ -47,7 +47,7 @@ public class TestCompatHarness extends CompatHarness {
     }
 
     @Override
-    protected View getSplashScreen() {
+    protected View getSplashScreenView() {
         //TODO define your splash screen here
         final CardView splashScreen = new CardView(this);
         splashScreen.setBackground(ContextCompat.getDrawable(this, R.mipmap.power1));

@@ -337,8 +337,8 @@ public abstract class CompatHarness extends AppCompatActivity implements SystemL
         }
     }
     private void configureSplashScreen() {
-        if(getSplashScreen() != null) {
-            final View splashScreen = getSplashScreen();
+        if(getSplashScreenView() != null) {
+            final View splashScreen = getSplashScreenView();
             splashScreen.setId('S');
             //override the onClick listener for this child, to terminate the ancestors-children touch input relationship
             splashScreen.setOnClickListener(null);
@@ -444,7 +444,7 @@ public abstract class CompatHarness extends AppCompatActivity implements SystemL
      */
     protected abstract Class<? extends LegacyApplication> getInstance();
 
-    protected abstract View getSplashScreen();
+    protected abstract View getSplashScreenView();
 
     protected abstract Vector3f getSplashScreenAnimationTranslation();
 

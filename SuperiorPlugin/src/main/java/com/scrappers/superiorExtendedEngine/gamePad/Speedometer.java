@@ -81,7 +81,7 @@ public class Speedometer extends CardView {
     public void initialize(){
         ((Activity)getContext()).runOnUiThread(()->{
             /*doing the styles*/
-            speedImpostor =new ProgressBar(getContext(),null, R.style.Widget_AppCompat_ProgressBar_Horizontal);
+            speedImpostor =new ProgressBar(getContext(),null, androidx.appcompat.R.style.Widget_AppCompat_ProgressBar_Horizontal);
             speedImpostor.setLayoutParams(getLayoutParams());
             speedImpostor.setProgressDrawable(ContextCompat.getDrawable(getContext(), SPEEDOMETER_IMPOSTOR_GRADIENT));
             speedImpostor.setBackground(ContextCompat.getDrawable(getContext(), SPEEDOMETER_BACKGROUND));
