@@ -42,6 +42,8 @@ dependencies {
     implementation 'org.jmonkeyengine:jme3-core:3.6.1-stable'
     implementation 'org.jmonkeyengine:jme3-effects:3.6.1-stable'
     implementation 'org.jmonkeyengine:jme3-android:3.6.1-stable'
+    // Ogre .scene loader and other format plugins were split out of jme3-core in newer jME releases.
+    implementation 'org.jmonkeyengine:jme3-plugins:3.6.1-stable'
     implementation 'com.github.stephengold:Minie:7.8.1'
     implementation 'com.github.stephengold:Garrett:0.1.2'
 
