@@ -96,12 +96,13 @@ public class UiStateManager extends RelativeLayout {
     public <T extends View> T attachUiState(T uiState){
         addView(uiState);
         uiStates.put(stateIndex++, uiState);
-        /* Copy the manager's size instead of sharing its LayoutParams instance with multiple children. */
+        /* Copy the manager's size into a RelativeLayout.LayoutParams; this class extends RelativeLayout,
+           so children must use RelativeLayout.LayoutParams (never share the same instance across views). */
         ViewGroup.LayoutParams managerParams = getLayoutParams();
         if(managerParams != null) {
-            uiState.setLayoutParams(new ViewGroup.LayoutParams(managerParams.width, managerParams.height));
+            uiState.setLayoutParams(new RelativeLayout.LayoutParams(managerParams.width, managerParams.height));
         } else {
-            uiState.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            uiState.setLayoutParams(new RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.MATCH_PARENT));
         }
         uiState.setVisibility(VISIBLE);
         return uiState;
